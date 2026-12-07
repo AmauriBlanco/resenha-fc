@@ -15,7 +15,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       title={dark ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
-      className="grid size-9 place-items-center rounded-lg text-lg hover:bg-slate-200 dark:hover:bg-night-800"
+      className="grid size-9 place-items-center rounded-lg text-lg hover:bg-neutral-200 dark:hover:bg-night-800"
     >
       {dark ? '☀️' : '🌙'}
     </button>

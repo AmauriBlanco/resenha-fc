@@ -5,14 +5,38 @@
 
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
-  --color-pitch-50: #effef4;
-  --color-pitch-400: #4ade80;
-  --color-pitch-500: #22c55e;
-  --color-pitch-600: #16a34a;
-  --color-night-950: #0b0f14;
-  --color-night-900: #111821;
-  --color-night-800: #1a2330;
-  --color-night-700: #263243;
+  /* Vermelho, preto e branco */
+  --color-brand-50: #fff1f1;
+  --color-brand-400: #ff4d55;
+  --color-brand-500: #e30613;
+  --color-brand-600: #c10510;
+  --color-brand-700: #94040c;
+  --color-night-950: #0a0a0a;
+  --color-night-900: #141414;
+  --color-night-800: #1f1f1f;
+  --color-night-700: #2e2e2e;
+}
+
+/* Faixa tricolor horizontal: vermelho, branco e preto */
+.tricolor-stripe {
+  background: linear-gradient(
+    to bottom,
+    var(--color-brand-500) 0 33.3%,
+    #ffffff 33.3% 66.6%,
+    #000000 66.6% 100%
+  );
+}
+
+/* Faixa tricolor diagonal para o destaque da página inicial */
+.tricolor-sash {
+  background: linear-gradient(
+    120deg,
+    transparent 0 68%,
+    var(--color-brand-500) 68% 77%,
+    #ffffff 77% 82%,
+    #000000 82% 91%,
+    transparent 91%
+  );
 }
 
 @layer base {
@@ -23,7 +47,7 @@
     color-scheme: dark;
   }
   body {
-    @apply min-h-dvh bg-slate-100 font-sans text-slate-900 antialiased dark:bg-night-950 dark:text-slate-100;
+    @apply min-h-dvh bg-neutral-100 font-sans text-neutral-900 antialiased dark:bg-night-950 dark:text-neutral-100;
   }
 }
 
