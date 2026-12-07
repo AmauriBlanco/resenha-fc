@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router'
+import { SoccerBall } from './SoccerBall'
 import { ThemeToggle } from './ThemeToggle'
 
 const links = [
@@ -22,7 +23,9 @@ export function Layout() {
       <header className="sticky top-0 z-10 bg-white/85 backdrop-blur dark:bg-night-950/85">
         <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-3">
           <NavLink to="/" className="flex items-center gap-2 text-lg font-extrabold tracking-tight">
-            <span className="grid size-8 place-items-center rounded-lg bg-brand-500 text-white shadow-sm ring-2 ring-white dark:ring-night-950">⚽</span>
+            <span className="grid size-8 place-items-center rounded-lg bg-brand-500 shadow-sm ring-2 ring-white dark:ring-night-950">
+              <SoccerBall className="size-6" />
+            </span>
             Resenha <span className="text-brand-500">FC</span>
           </NavLink>
           <nav className="ml-auto hidden gap-1 sm:flex">
