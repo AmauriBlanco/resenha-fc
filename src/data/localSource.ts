@@ -4,8 +4,25 @@ import type { DataSource } from './source'
 
 const KEY = 'resenha-fc:db'
 
+const UPLOADED = 'resenha-fc:uploaded'
+
 /** Dados no localStorage do navegador. Sincroniza entre abas abertas no mesmo PC. */
 export class LocalSource implements DataSource {
+  /** Lê o que está guardado no navegador sem ligar a fonte (null se já foi enviado para a nuvem). */
+  static peek(): DB | null {
+    if (localStorage.getItem(UPLOADED)) return null
+    try {
+      const raw = localStorage.getItem(KEY)
+      return raw ? normalizeDB(JSON.parse(raw)) : null
+    } catch {
+      return null
+    }
+  }
+
+  static markUploaded() {
+    localStorage.setItem(UPLOADED, new Date().toISOString())
+  }
+
   private db: DB = this.read()
   private listeners = new Set<(db: DB) => void>()
 

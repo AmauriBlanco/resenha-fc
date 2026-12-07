@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// Resenha FC: qualquer pessoa pode VER; só as 2 contas abaixo podem GRAVAR.
+// Troque os UIDs pelos do Authentication → Users (mesma lista de src/config/firebase.ts).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isEditor() {
+      return request.auth != null && request.auth.uid in [
+        'UID_DO_AMAURO',
+        'UID_DO_DODO'
+      ];
+    }
+
+    match /championships/{id} {
+      allow read: if true;
+      allow write: if isEditor();
+    }
+    match /players/{id} {
+      allow read: if true;
+      allow write: if isEditor();
+    }
+    match /customTeams/{id} {
+      allow read: if true;
+      allow write: if isEditor();
+    }
+
+    // Qualquer outra coisa: bloqueado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

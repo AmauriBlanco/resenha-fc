@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { useAuth } from '../data/auth'
+import { useLoaded } from '../data/store'
 import { InstallPrompt } from './InstallPrompt'
 import { SoccerBall } from './SoccerBall'
 import { ThemeToggle } from './ThemeToggle'
@@ -21,6 +23,8 @@ function navClass({ isActive }: { isActive: boolean }) {
 }
 
 export function Layout() {
+  const { mode, user } = useAuth()
+  const loaded = useLoaded()
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-10 bg-white/85 backdrop-blur dark:bg-night-950/85">
@@ -40,19 +44,36 @@ export function Layout() {
           </nav>
           <div className="ml-auto flex items-center gap-2 sm:ml-0">
             <ThemeToggle />
-            <NavLink
-              to="/login"
-              className="rounded-lg border border-neutral-300 px-3 py-1.5 text-sm font-medium hover:bg-neutral-200 dark:border-night-700 dark:hover:bg-night-800"
-            >
-              Entrar
-            </NavLink>
+            {mode === 'firebase' && (
+              <NavLink
+                to="/login"
+                title={user ? `Conectado: ${user.email}` : undefined}
+                className="flex items-center gap-1.5 rounded-lg border border-neutral-300 px-3 py-1.5 text-sm font-medium hover:bg-neutral-200 dark:border-night-700 dark:hover:bg-night-800"
+              >
+                {user ? (
+                  <>
+                    <span className="grid size-5 place-items-center rounded-full bg-brand-500 text-[11px] font-bold text-white uppercase">{user.email[0]}</span>
+                    <span className="hidden sm:inline">Conta</span>
+                  </>
+                ) : (
+                  'Entrar'
+                )}
+              </NavLink>
+            )}
           </div>
         </div>
         <div className="tricolor-stripe h-1.5 w-full" aria-hidden />
       </header>
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 pb-24 sm:pb-6">
-        <Outlet />
+        {loaded ? (
+          <Outlet />
+        ) : (
+          <div className="grid place-items-center py-24 text-neutral-500" role="status">
+            <SoccerBall className="size-10 animate-bounce-slow" />
+            <p className="mt-3 text-sm">Carregando a resenha…</p>
+          </div>
+        )}
       </main>
 
       {/* Navegação inferior no celular */}

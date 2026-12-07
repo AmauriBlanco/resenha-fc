@@ -7,12 +7,14 @@ import { useAuth } from '../data/auth'
 import { downloadJSON, makeBackup, normalizeDB } from '../data/backup'
 import {
   clearAll,
+  localLeftovers,
   deleteChampionship,
   removeCustomTeam,
   removePlayer,
   replaceAll,
   savePlayers,
   updateChampionship,
+  uploadLocal,
   useDB,
 } from '../data/store'
 import { formatLabel } from '../domain/championship'
@@ -29,6 +31,8 @@ export function Manage() {
   const [msg, setMsg] = useState<string | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const [confirmDialog, ask] = useConfirm()
+  const [leftovers, setLeftovers] = useState(() => localLeftovers())
+  const [uploading, setUploading] = useState(false)
 
   if (!canEdit) return <Empty icon="🔒" title="Entre para gerenciar os dados." />
 
@@ -64,6 +68,58 @@ export function Manage() {
       {confirmDialog}
       <PageHeader title="Gerenciamento" subtitle="Campeonatos, jogadores, backup e limpeza." />
       {msg && <p className="animate-fade-up rounded-xl bg-emerald-500/10 px-3 py-2 text-sm font-semibold text-emerald-600">✓ {msg}</p>}
+
+      {/* Dados do modo local que ainda não foram para a nuvem */}
+      {leftovers && (
+        <Card className="!border-brand-500/40">
+          <h2 className="mb-1 font-bold">☁️ Dados deste navegador</h2>
+          <p className="mb-3 text-sm text-neutral-500">
+            Este navegador tem {leftovers.championships.length} campeonato(s), {leftovers.players.length} jogador(es) e {leftovers.customTeams.length} time(s)
+            personalizado(s) da época do modo local. Envie para a nuvem para os dois verem.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              disabled={uploading}
+              onClick={() =>
+                ask({
+                  title: 'Enviar para a nuvem?',
+                  message: 'Os dados deste navegador serão somados aos da nuvem. Nada da nuvem é apagado (só um item com o mesmo id seria substituído).',
+                  confirmLabel: 'Enviar',
+                  danger: false,
+                  onConfirm: async () => {
+                    setUploading(true)
+                    try {
+                      await uploadLocal(leftovers)
+                      setLeftovers(null)
+                      flash('Dados enviados para a nuvem.')
+                    } finally {
+                      setUploading(false)
+                    }
+                  },
+                })
+              }
+            >
+              {uploading ? 'Enviando…' : 'Enviar para a nuvem'}
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={() =>
+                ask({
+                  title: 'Ignorar dados deste navegador?',
+                  message: 'O aviso some e os dados locais não serão enviados. Eles continuam guardados neste navegador.',
+                  confirmLabel: 'Ignorar',
+                  onConfirm: () => {
+                    localStorage.setItem('resenha-fc:uploaded', 'ignorado')
+                    setLeftovers(null)
+                  },
+                })
+              }
+            >
+              Ignorar
+            </Button>
+          </div>
+        </Card>
+      )}
 
       {/* Campeonatos */}
       <Card>
