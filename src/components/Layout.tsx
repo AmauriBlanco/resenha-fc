@@ -1,9 +1,12 @@
-import { NavLink, Outlet } from 'react-router'
+import type { ReactNode } from 'react'
+import { NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { InstallPrompt } from './InstallPrompt'
 import { SoccerBall } from './SoccerBall'
 import { ThemeToggle } from './ThemeToggle'
 
-const links = [
+const links: { to: string; label: string; icon: ReactNode; end: boolean }[] = [
   { to: '/', label: 'Início', icon: '🏠', end: true },
+  { to: '/artilharia', label: 'Artilharia', icon: <SoccerBall className="size-[1.1em]" />, end: false },
   { to: '/historico', label: 'Histórico', icon: '🏆', end: false },
   { to: '/gerenciar', label: 'Gerenciar', icon: '⚙️', end: false },
 ]
@@ -53,16 +56,18 @@ export function Layout() {
       </main>
 
       {/* Navegação inferior no celular */}
-      <nav className="fixed inset-x-0 bottom-0 z-10 flex justify-around border-t border-neutral-200 bg-white/95 py-1 backdrop-blur sm:hidden dark:border-night-800 dark:bg-night-950/95">
+      <nav className="fixed inset-x-0 bottom-0 z-10 flex justify-around border-t border-neutral-200 bg-white/95 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] backdrop-blur sm:hidden dark:border-night-800 dark:bg-night-950/95">
         {links.map((l) => (
-          <NavLink key={l.to} to={l.to} end={l.end} className={navClass}>
-            <span className="flex flex-col items-center text-xs">
+          <NavLink key={l.to} to={l.to} end={l.end} className={(s) => navClass(s) + ' !px-2'}>
+            <span className="flex flex-col items-center text-[11px]">
               <span className="text-lg">{l.icon}</span>
               {l.label}
             </span>
           </NavLink>
         ))}
       </nav>
+      <InstallPrompt />
+      <ScrollRestoration />
     </div>
   )
 }

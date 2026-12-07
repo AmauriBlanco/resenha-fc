@@ -1,0 +1,98 @@
+import type { Team } from './types'
+
+// Lista pronta de seleções. `flag` é o nome do arquivo em public/flags (pacote flag-icons, licença MIT).
+const raw: [flag: string, code: string, name: string][] = [
+  // América do Sul
+  ['br', 'BRA', 'Brasil'],
+  ['ar', 'ARG', 'Argentina'],
+  ['uy', 'URU', 'Uruguai'],
+  ['co', 'COL', 'Colômbia'],
+  ['cl', 'CHI', 'Chile'],
+  ['py', 'PAR', 'Paraguai'],
+  ['pe', 'PER', 'Peru'],
+  ['ec', 'EQU', 'Equador'],
+  ['ve', 'VEN', 'Venezuela'],
+  ['bo', 'BOL', 'Bolívia'],
+  // Europa
+  ['fr', 'FRA', 'França'],
+  ['de', 'ALE', 'Alemanha'],
+  ['es', 'ESP', 'Espanha'],
+  ['it', 'ITA', 'Itália'],
+  ['pt', 'POR', 'Portugal'],
+  ['gb-eng', 'ING', 'Inglaterra'],
+  ['nl', 'HOL', 'Holanda'],
+  ['be', 'BEL', 'Bélgica'],
+  ['hr', 'CRO', 'Croácia'],
+  ['dk', 'DIN', 'Dinamarca'],
+  ['ch', 'SUI', 'Suíça'],
+  ['se', 'SUE', 'Suécia'],
+  ['no', 'NOR', 'Noruega'],
+  ['pl', 'POL', 'Polônia'],
+  ['rs', 'SER', 'Sérvia'],
+  ['at', 'AUT', 'Áustria'],
+  ['cz', 'TCH', 'Tchéquia'],
+  ['tr', 'TUR', 'Turquia'],
+  ['ua', 'UCR', 'Ucrânia'],
+  ['gb-sct', 'ESC', 'Escócia'],
+  ['gb-wls', 'GAL', 'País de Gales'],
+  ['ie', 'IRL', 'Irlanda'],
+  ['gr', 'GRE', 'Grécia'],
+  ['hu', 'HUN', 'Hungria'],
+  ['ro', 'ROM', 'Romênia'],
+  ['ru', 'RUS', 'Rússia'],
+  ['sk', 'ESQ', 'Eslováquia'],
+  ['si', 'SLO', 'Eslovênia'],
+  ['fi', 'FIN', 'Finlândia'],
+  ['is', 'ISL', 'Islândia'],
+  // América do Norte e Central
+  ['mx', 'MEX', 'México'],
+  ['us', 'EUA', 'Estados Unidos'],
+  ['ca', 'CAN', 'Canadá'],
+  ['cr', 'CRC', 'Costa Rica'],
+  ['pa', 'PAN', 'Panamá'],
+  ['jm', 'JAM', 'Jamaica'],
+  ['hn', 'HON', 'Honduras'],
+  // África
+  ['ma', 'MAR', 'Marrocos'],
+  ['sn', 'SEN', 'Senegal'],
+  ['ng', 'NGA', 'Nigéria'],
+  ['gh', 'GAN', 'Gana'],
+  ['cm', 'CMR', 'Camarões'],
+  ['ci', 'CIV', 'Costa do Marfim'],
+  ['eg', 'EGI', 'Egito'],
+  ['dz', 'ALG', 'Argélia'],
+  ['tn', 'TUN', 'Tunísia'],
+  ['za', 'AFS', 'África do Sul'],
+  ['ml', 'MLI', 'Mali'],
+  // Ásia e Oceania
+  ['jp', 'JAP', 'Japão'],
+  ['kr', 'COR', 'Coreia do Sul'],
+  ['sa', 'ARA', 'Arábia Saudita'],
+  ['ir', 'IRA', 'Irã'],
+  ['au', 'AUS', 'Austrália'],
+  ['qa', 'CAT', 'Catar'],
+  ['cn', 'CHN', 'China'],
+  ['nz', 'NZL', 'Nova Zelândia'],
+]
+
+export const NATIONAL_TEAMS: Team[] = raw.map(([flag, code, name]) => ({
+  id: flag,
+  flag,
+  code,
+  name,
+}))
+
+export const FLAG_CODES = NATIONAL_TEAMS.map((t) => t.flag!)
+
+export const CUSTOM_COLORS = [
+  '#e30613',
+  '#111111',
+  '#f5f5f5',
+  '#2563eb',
+  '#16a34a',
+  '#f59e0b',
+  '#7c3aed',
+  '#db2777',
+  '#0891b2',
+  '#ea580c',
+]
