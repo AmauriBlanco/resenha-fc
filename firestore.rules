@@ -6,8 +6,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function isEditor() {
       return request.auth != null && request.auth.uid in [
-        'g7zA6zGORUM5E846k2RV9oaIgF82' // Amauro (blancoamauri@gmail.com)
-        // Dodô: adicione o UID aqui (com vírgula na linha de cima)
+        'g7zA6zGORUM5E846k2RV9oaIgF82', // Amauro
+        'qQ6rDtIVyIWJyTeGAH1rpbqnJQy2'  // Dodô
       ];
     }
 

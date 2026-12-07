@@ -23,6 +23,7 @@ export const firebaseConfig = {
  */
 export const EDITOR_UIDS: string[] = [
   'g7zA6zGORUM5E846k2RV9oaIgF82', // Amauro
+  'qQ6rDtIVyIWJyTeGAH1rpbqnJQy2', // Dodô
 ]
 
 export const firebaseEnabled = firebaseConfig.apiKey !== ''
