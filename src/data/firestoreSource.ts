@@ -25,7 +25,12 @@ export class FirestoreSource implements DataSource {
           parts[name] = snap.docs.map((d) => d.data())
           emit()
         },
-        (err) => console.error(`Firestore (${name}):`, err),
+        (err) => {
+          // Sem permissão ou sem rede: segue com a coleção vazia em vez de travar no "carregando".
+          console.error(`Firestore (${name}):`, err)
+          parts[name] ??= []
+          emit()
+        },
       ),
     )
     return () => unsubs.forEach((u) => u())

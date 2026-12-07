@@ -8,12 +8,12 @@
  * Enquanto `apiKey` estiver vazio, o app continua no modo local (dados só neste navegador).
  */
 export const firebaseConfig = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: '',
+  apiKey: 'AIzaSyAGWo0q7BewtsMFG2Eh_TFHC-NuLkN1pT4',
+  authDomain: 'resenhafc-2fe7a.firebaseapp.com',
+  projectId: 'resenhafc-2fe7a',
+  storageBucket: 'resenhafc-2fe7a.firebasestorage.app',
+  messagingSenderId: '716070567542',
+  appId: '1:716070567542:web:1770d0e2df160548d96957',
 }
 
 /**
@@ -21,6 +21,8 @@ export const firebaseConfig = {
  * Precisa ser igual à lista em firestore.rules. Vazio = qualquer conta logada edita
  * (o Firestore continua barrando quem não estiver nas regras).
  */
-export const EDITOR_UIDS: string[] = []
+export const EDITOR_UIDS: string[] = [
+  'g7zA6zGORUM5E846k2RV9oaIgF82', // Amauro
+]
 
 export const firebaseEnabled = firebaseConfig.apiKey !== ''
