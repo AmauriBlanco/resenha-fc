@@ -1,6 +1,6 @@
 # Resenha FC ⚽
 
-Sistema para organizar os campeonatos de futebol que jogamos no videogame: grupos, mata-mata, artilharia, premiação e o placar eterno Eu x Amigo.
+Sistema para organizar os campeonatos de futebol que jogamos no videogame: grupos, mata-mata, artilharia, premiação e o placar eterno Amauro x Dodô.
 
 ## Stack
 
